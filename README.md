@@ -30,12 +30,12 @@ commit (`t.toml`); `t` fetches it the first time it's needed.
 
 ```sh
 t main.t          # run, reading lines you type
-tests/run.sh      # check: no warnings, formatted, t test passes, and tests/input.txt gives tests/expected.txt
-BLESS=1 tests/run.sh   # rewrite tests/expected.txt
+tests/run.sh      # check: no warnings, formatted, and t test passes, with main.run
+t test --bless main.t  # rewrite what main.run says tests/input.txt gives
 ```
 
-It needs `t` 0.66.0, the version CI pins (in `.github/workflows/t.yml`).
-Any of these installs it:
+It needs `t` 0.140.0 or later, for its transcript; CI pins one (in
+`.github/workflows/t.yml`). Any of these installs it:
 
 - a release binary from <https://github.com/lkurcak/t-lang/releases>, which
   is what CI does, checking its SHA-256;

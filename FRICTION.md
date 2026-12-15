@@ -251,6 +251,11 @@ split off so a test needs no `Stdout`), and `t check --deny-warnings`
 replaced looking at what `t check` printed. The transcript stays a script's:
 a test gets no `Os`, so nothing tests what the REPL reads and writes.
 
+**Fixed in t 0.140.0** (step 132, transcripts): `main.run`, beside
+`main.t`, holds the session, `  $ tcalc < tests/input.txt` and what it
+writes; `t test` runs it after the tests, and `t test --bless` rewrites
+it. `tests/expected.txt` and the script's `diff` are gone.
+
 Two small things, from writing them:
 
 - `assert_eq` takes references, so comparing strings is
